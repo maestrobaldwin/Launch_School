@@ -1,5 +1,6 @@
 const readline = require('readline-sync');
 const VALID_CHOICES = ['rock', 'paper', 'scissors'];
+let answer;
 
 function prompt(message) {
   console.log(`=> ${message}`);
@@ -21,7 +22,7 @@ function displayWinner(choice, computerChoice) {
   }
 }
 
-while (true) {
+do {
   prompt(`Choose one: ${VALID_CHOICES.join(', ')}`);
   let choice = readline.question();
 
@@ -36,14 +37,11 @@ while (true) {
   displayWinner(choice, computerChoice);
 
   prompt('Do you want to play again (y/n)?');
-  let answer = readline.question().toLowerCase();
+  answer = readline.question().toLowerCase();
   while (answer[0] !== 'n' && answer[0] !== 'y') {
     prompt('Please enter "y" or "n".');
     answer = readline.question().toLowerCase();
   }
+} while (answer[0] === 'y');
 
-  if (answer[0] !== 'y') {
-    prompt('Thanks for playing!');
-    break;
-  }
-}
+prompt('Thanks for playing!');
