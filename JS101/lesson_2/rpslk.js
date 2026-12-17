@@ -84,3 +84,4 @@ do {
 } while (answer[0] === 'y');
 
 prompt('Thanks for playing!');
+
